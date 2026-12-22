@@ -1,4 +1,5 @@
 from fpdf import FPDF
+from pathlib import Path
 import pandas as pd
 
 
@@ -14,6 +15,9 @@ def add_footer(pdf, global_page_count, topic=None, per_topic_page_count=None):
 
 
 global_page_count = 0
+
+output_dir = Path(__file__).parent / 'output'
+output_dir.mkdir(exist_ok=True)
 
 pdf = FPDF(orientation='portrait', unit='mm', format='A4') # A4 is 298mm tall
 pdf.set_auto_page_break(auto=False, margin=0)
@@ -69,4 +73,4 @@ for index, topic in topics.iterrows():
         
 
 
-pdf.output('output.pdf')
+pdf.output(str(output_dir / 'Blank Worksheet.pdf'))
