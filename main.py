@@ -26,6 +26,7 @@ for index, topic in topics.iterrows():
     pdf.add_page()
     pdf.set_font(family='Times', style='B', size=24)
     pdf.set_text_color(100, 100, 100)
+    pdf.set_draw_color(100, 100, 100)
     pdf.cell(w=0, h=24, txt=topic['Topic'], align='L', ln=1, border=0)
     pdf.line(10, 27, 200, 27)
     # x = 1
